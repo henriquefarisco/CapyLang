@@ -26,14 +26,13 @@ pub enum TokenKind {
 
     // === Literals ===========================================================
     // Float must out-prioritise Int so `3.14` is not tokenised as `3` `.` `14`.
-    #[regex(r"[0-9][0-9_]*\.[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?", priority = 4)]
-    #[regex(r"[0-9][0-9_]*[eE][+-]?[0-9][0-9_]*", priority = 4)]
+    #[regex(
+        r"[0-9][0-9_]*(\.[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?|[eE][+-]?[0-9][0-9_]*)",
+        priority = 4
+    )]
     Float,
 
-    #[regex(r"0|[1-9][0-9_]*", priority = 3)]
-    #[regex(r"0x[0-9a-fA-F][0-9a-fA-F_]*", priority = 3)]
-    #[regex(r"0b[01][01_]*", priority = 3)]
-    #[regex(r"0o[0-7][0-7_]*", priority = 3)]
+    #[regex(r"0(x[0-9a-fA-F][0-9a-fA-F_]*|b[01][01_]*|o[0-7][0-7_]*)?|[1-9][0-9_]*", priority = 3)]
     Int,
 
     #[token("\"", lex_string)]
