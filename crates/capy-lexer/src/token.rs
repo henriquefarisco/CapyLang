@@ -32,7 +32,10 @@ pub enum TokenKind {
     )]
     Float,
 
-    #[regex(r"0(x[0-9a-fA-F][0-9a-fA-F_]*|b[01][01_]*|o[0-7][0-7_]*)?|[1-9][0-9_]*", priority = 3)]
+    #[regex(
+        r"0(x[0-9a-fA-F][0-9a-fA-F_]*|b[01][01_]*|o[0-7][0-7_]*)?|[1-9][0-9_]*",
+        priority = 3
+    )]
     Int,
 
     #[token("\"", lex_string)]
