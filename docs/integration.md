@@ -14,15 +14,17 @@ CapyLang core is developed outside CapyOS. CapyOS integrates it only through byt
 
 ## Host ABI modules
 
-Initial host ABI modules should match the CapyOS contract:
+Host ABI v1 (`capy-lang-host v1`, `abi_version = 1`) modules match the CapyOS Etapa 16 contract:
 
-- `time`;
-- `log`;
-- `fs` sandbox;
-- `config`;
-- `gfx2d`;
-- `input`;
-- `metrics`.
+- `time` (`now`, `now_us`);
+- `log` (`info`);
+- `fs` sandbox (`read_text`, `write_text` rejecting traversal `H0001`);
+- `config` (`get`, `set`);
+- `gfx2d` (`open`, `clear`, `rect`, `rounded_rect`, `glass_panel`, `shadow`, `text`, `present`, `close`);
+- `input` (`poll_key`, `replay_step`);
+- `audio` (`tone`);
+- `net` (bounded sandboxed fetch when permitted);
+- `metrics` (`frame_begin`, `frame_end`).
 
 ## Security rules
 
@@ -50,7 +52,7 @@ machine (see local execution policy).
 
 ## CapyOS stage
 
-Official integration belongs to CapyOS Etapa 15. Development in this repository does not count as CapyOS roadmap progress until the CapyOS adapter and external gates are added.
+Official integration belongs to CapyOS Etapa 16 (`capy-lang-host v1`). Development in this repository counts toward CapyOS progress once integrated through the versioned CapyOS Tier 2 container adapter and external VM gates.
 
 ## Cross-repo references
 
@@ -59,4 +61,4 @@ Official integration belongs to CapyOS Etapa 15. Development in this repository 
 - `CapyOS/docs/operations/manual-module-deploy-runbook.md`
 - `CapyOS/docs/architecture/capypkg-adapter.md`
 
-CapyOS core pinned for this contract: `0.10.0-alpha.1+20260903`.
+CapyOS core pinned for this contract: `0.16.0+20261213` (CapyLang `0.2.0`).

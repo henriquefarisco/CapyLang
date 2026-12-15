@@ -135,6 +135,8 @@ follows the full instruction (PC after decoding the immediate); offset
 | 0x66 | `get_tag`        | —         | `agg -> tag` (Int discriminant)         |
 | 0x67 | `array_push`     | —         | `arr val -> arr` (appends in place)     |
 | 0x68 | `array_pop`      | —         | `arr -> val` (removes last in place)    |
+| 0x69 | `array_insert`   | —         | `arr idx val -> arr` (inserts in place) |
+| 0x6A | `array_remove`   | —         | `arr idx -> val` (removes in place)     |
 | 0x70 | `jump`           | `I32`     | unchanged (PC += imm)                   |
 | 0x71 | `jump_if_false`  | `I32`     | `a -> ` (jumps if `!a`)                 |
 | 0x80 | `call`           | `U32U32`  | `arg0..argN-1 -> ret` (transfer to fn)  |
