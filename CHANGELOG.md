@@ -375,9 +375,9 @@ Slice identifiers (e.g. **S1**, **S2**) refer to the roadmap captured in
   static-verifier error catalogue `B0013`-`B0020` and drops the stale
   "to be populated during S4" / "open questions" framing; `README.md`
   corrects the `capy-vm` error range to `V0001..V0016`.
-- **`.windsurf` guidance refresh.** The `capylang-project-map` and
+- **Governance guidance refresh.** The `capylang-project-map` and
   `capylang-abi-contract` skills, the `00-project-authority` and
-  `20-abi-compatibility` rules, `.windsurf/README.md` and the workflow
+  `20-abi-compatibility` rules, governance documentation and the workflow
   pin/version references now reflect the delivered S1-S7 surface and the
   pinned CapyOS core `0.8.0-alpha.260+20260525`.
 - **Master development plan.** Added `docs/roadmap.md` — an authoritative,
@@ -386,7 +386,7 @@ Slice identifiers (e.g. **S1**, **S2**) refer to the roadmap captured in
   `struct`/`enum` + richer `match` -> host ABI -> Etapa 15 -> benchmarks)
   toward the Snake / Asteroids goal. Repaired the dangling "authoritative
   roadmap reference" in `docs/bytecode-v0.md` (it pointed at a
-  non-existent `.windsurf/plans/...` path) to point at it, and registered
+  non-existent legacy local plan path) to point at it, and registered
   it in the authority order (README documentation map, the
   `capylang-project-map` skill and the `00-project-authority` rule).
 - **S6.3 design.** Added `docs/structs-enums.md`, the implementation-ready

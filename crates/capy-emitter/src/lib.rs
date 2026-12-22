@@ -59,7 +59,7 @@
 mod emit;
 mod error;
 
-pub use emit::{emit, EmitOutput};
+pub use emit::{emit, emit_with_abi, EmitOutput};
 pub use error::{
     EmitError, EmitErrorKind, E_BREAK_OUTSIDE_LOOP, E_CONTINUE_OUTSIDE_LOOP, E_DUPLICATE_FUNCTION,
     E_DUPLICATE_IMPORT, E_DUPLICATE_LOCAL, E_FLOAT_PARSE, E_INTEGER_PARSE, E_NESTED_ITEM,

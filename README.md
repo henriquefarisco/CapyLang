@@ -1,8 +1,13 @@
 # CapyLang
 
-Version: 0.1.13
+Version: 0.2.0
 
-CapyLang is the external language-core repository for CapyOS.
+> **Status / Estado:** `0.2.0-alpha` (abaixo da `1.0` / below `1.0` / por debajo de `1.0`).
+> - **PT-BR:** Núcleo da linguagem CapyLang (`capy-lang-host v1`), compilador (`capyc`), VM sandboxed (`capy-vm`) e benchmarks determinísticos para o CapyOS.
+> - **EN:** External CapyLang language core (`capy-lang-host v1`), compiler (`capyc`), sandboxed VM (`capy-vm`), and deterministic benchmarks for CapyOS.
+> - **ES:** Núcleo externo del lenguaje CapyLang (`capy-lang-host v1`), compilador (`capyc`), VM aislada (`capy-vm`) y pruebas deterministas para CapyOS.
+
+CapyLang is the external language-core repository for CapyOS, delivering `capy-lang-host` v1 host ABI contracts, the bytecode compiler (`capyc`), sandboxed VM (`capy-vm`), and deterministic interactive benchmarks under `benchmarks/` (`snake.cl`, `asteroids.cl`, `ui_glass_demo.cl`, `sandbox_escape.cl`, `infinite_loop.cl`).
 
 ## Status
 

@@ -29,7 +29,8 @@ test:
 
 version-check:
 	@v=$$(cat VERSION); \
-	grep -q "Version: $$v" README.md || (echo "README.md missing Version: $$v" >&2; exit 1)
+	grep -q "Version: $$v" README.md || (echo "README.md missing Version: $$v" >&2; exit 1); \
+	grep -q "^version = \"$$v\"$$" Cargo.toml || (echo "Cargo.toml version drift vs VERSION ($$v)" >&2; exit 1)
 
 validate: lint security test version-check
 
@@ -63,10 +64,10 @@ update-goldens:
 
 CAPY_PKG_NAME := org.capyos.lang.runtime
 CAPY_PKG_VERSION := $(shell cat VERSION)
-CAPY_PKG_SUMMARY := CapyLang Rust lexer + future VM (host-testable snapshot)
+CAPY_PKG_SUMMARY := CapyLang compiler, bytecode VM, and capy-lang-host v1 benchmarks
 CAPY_PKG_INSTALL_ROOT := /var/capypkg/$(CAPY_PKG_NAME)
 CAPY_PKG_PROVIDES_ABI := capy-lang-host
-CAPY_PKG_ABI_VERSION := 0
+CAPY_PKG_ABI_VERSION := 1
 CAPY_PKG_CORE_ABI_MIN := 3
 CAPY_PKG_CORE_ABI_MAX := 3
 CAPY_PKG_KNOWN_GOOD := 0
@@ -82,8 +83,8 @@ $(CAPY_PKG_BIN):
 	@mkdir -p $(CAPY_PKG_BUILD_DIR)
 	@tar --format=ustar --owner=0 --group=0 --numeric-owner \
 	     --mtime='@0' --sort=name \
-	     -cf $@ crates docs VERSION 2>/dev/null || \
-	  tar -cf $@ crates docs VERSION
+	     -cf $@ crates docs benchmarks VERSION 2>/dev/null || \
+	  tar -cf $@ crates docs benchmarks VERSION
 	@echo "[package] $@"
 
 $(CAPY_PKG_MANIFEST): $(CAPY_PKG_BIN)

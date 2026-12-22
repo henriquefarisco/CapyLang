@@ -45,7 +45,7 @@ use capy_ast::dump_source;
 use capy_bytecode::{
     decode, disassemble_text, ConstPool, FunctionTable, ImportTable, Module, SectionTag,
 };
-use capy_emitter::{emit, EmitError};
+use capy_emitter::{emit, emit_with_abi, EmitError};
 use capy_lexer::{dump_tokens, tokenize};
 use capy_parser::{parse_source, ParseDiagnostic};
 use capy_vm::{HostAdapter, Value, Vm, DEFAULT_INSTRUCTION_BUDGET};
@@ -71,6 +71,7 @@ OPTIONS:
 
 COMPILE OPTIONS:
   -o, --output PATH    Write bytecode to PATH (defaults to stdout).
+      --abi-version N  Set header target host ABI version (default 0).
 
 RUN OPTIONS:
       --entry NAME     Function to invoke (defaults to `main`).
@@ -205,6 +206,7 @@ fn cmd_check(args: &[String]) -> Result<ExitCode, String> {
 fn cmd_compile(args: &[String]) -> Result<ExitCode, String> {
     let mut path: Option<String> = None;
     let mut output: Option<PathBuf> = None;
+    let mut abi_version: u16 = 0;
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -223,6 +225,22 @@ fn cmd_compile(args: &[String]) -> Result<ExitCode, String> {
                 output = Some(PathBuf::from(other.trim_start_matches("--output=")));
                 i += 1;
             }
+            "--abi-version" => {
+                let v = args
+                    .get(i + 1)
+                    .ok_or_else(|| "missing value for `--abi-version`".to_string())?;
+                abi_version = v
+                    .parse::<u16>()
+                    .map_err(|_| format!("invalid `--abi-version` value `{v}`"))?;
+                i += 2;
+            }
+            other if other.starts_with("--abi-version=") => {
+                let v = other.trim_start_matches("--abi-version=");
+                abi_version = v
+                    .parse::<u16>()
+                    .map_err(|_| format!("invalid `--abi-version` value `{v}`"))?;
+                i += 1;
+            }
             other if path.is_none() => {
                 path = Some(other.to_string());
                 i += 1;
@@ -238,7 +256,7 @@ fn cmd_compile(args: &[String]) -> Result<ExitCode, String> {
         }
         return Ok(ExitCode::from(1));
     }
-    let emitted = emit(&parsed.source);
+    let emitted = emit_with_abi(&parsed.source, abi_version);
     if !emitted.errors.is_empty() {
         for e in &emitted.errors {
             eprintln!("{}", render_emit_error(e));

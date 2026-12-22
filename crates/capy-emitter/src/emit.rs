@@ -43,12 +43,19 @@ pub struct EmitOutput {
 /// consistent and round-trips through [`Module::parse`].
 #[must_use]
 pub fn emit(source: &Source) -> EmitOutput {
-    let mut me = ModuleEmitter::new();
+    emit_with_abi(source, 0)
+}
+
+/// Lowers `source` into a complete bytecode [`Module`] targeting `abi_version`.
+#[must_use]
+pub fn emit_with_abi(source: &Source, abi_version: u16) -> EmitOutput {
+    let mut me = ModuleEmitter::new(abi_version);
     me.emit_source(source);
     me.finish()
 }
 
 struct ModuleEmitter {
+    abi_version: u16,
     consts: ConstPoolBuilder,
     functions: Vec<Function>,
     imports: Vec<Import>,
@@ -108,8 +115,9 @@ struct StructLayout {
 }
 
 impl ModuleEmitter {
-    fn new() -> Self {
+    fn new(abi_version: u16) -> Self {
         Self {
+            abi_version,
             consts: ConstPoolBuilder::default(),
             functions: Vec::new(),
             imports: Vec::new(),
@@ -364,7 +372,7 @@ impl ModuleEmitter {
         if let Some(payload) = debug_payload {
             sections.push(Section::new(SectionTag::Debug, payload));
         }
-        let module = Module::new(0, sections);
+        let module = Module::new(self.abi_version, sections);
         EmitOutput {
             module,
             errors: self.errors,
@@ -2163,5 +2171,17 @@ mod tests {
         // entries, matching the constant-pool encoder's behaviour.
         assert_eq!(p.intern_float(0.0), 2);
         assert_eq!(p.intern_float(-0.0), 3);
+    }
+
+    #[test]
+    fn emit_with_abi_sets_header_version_and_roundtrips() {
+        let parsed = capy_parser::parse_source("fn main() { 42 }\n");
+        assert!(parsed.diagnostics.is_empty());
+        let out = emit_with_abi(&parsed.source, 1);
+        assert!(out.errors.is_empty());
+        assert_eq!(out.module.abi_version, 1);
+        let bytes = out.module.serialize();
+        let decoded = Module::parse(&bytes).expect("module must decode");
+        assert_eq!(decoded.abi_version, 1);
     }
 }

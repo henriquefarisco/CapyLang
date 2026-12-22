@@ -7,7 +7,7 @@ integrated with CapyOS.
 
 ## CapyOS reference version
 
-- CapyOS core pinned for this contract: `0.10.0-alpha.1+20260903`
+- CapyOS core pinned for this contract: `0.16.0+20261213` (Etapa 16, `CapyLang 0.2.0`)
 - Authoritative cross-repo matrix: [`CapyOS/docs/reference/integration/compatibility-matrix.md`](../../CapyOS/docs/reference/integration/compatibility-matrix.md)
 - Canonical manifest format consumed by the in-tree adapter: [`CapyOS/docs/reference/integration/capypkg-publisher-manifest-format.md`](../../CapyOS/docs/reference/integration/capypkg-publisher-manifest-format.md)
 - Manual deploy runbook: [`CapyOS/docs/operations/manual-module-deploy-runbook.md`](../../CapyOS/docs/operations/manual-module-deploy-runbook.md)
@@ -29,9 +29,7 @@ Local detailed contracts:
 
 ## Owned ABI
 
-CapyLang shares ownership of the `capy-lang-host` ABI (v0 partial)
-with CapyOS. The current delivered slice is the lexer (`capy-lexer`
-crate); parser, bytecode, VM and host ABI bindings are roadmap.
+CapyLang owns the `capy-lang-host` ABI (v0 and v1; shared with CapyOS). Error `H0001` marks host sandbox policy rejection (e.g., `fs` path traversal / denied host capability). The language core (`capy-lexer`, `capy-parser`, `capy-ast`, `capy-bytecode`, `capy-emitter`, `capy-vm`, `capyc`) and deterministic `benchmarks/` (`snake.cl`, `asteroids.cl`, `ui_glass_demo.cl`) are delivered and verified.
 
 Current ABI surface:
 
@@ -356,12 +354,11 @@ Before CapyOS consumes a CapyLang release, externally validate:
 - benchmark determinism when benchmark programs are included;
 - `make rust-validate` (cargo fmt + clippy + workspace tests + doc tests);
 - `make validate` (legacy doc/policy gates);
-- `make package` produces canonical assets when the Etapa 15
-  integration stage opens.
+- `make package` produces canonical assets for `capy-lang-host` ABI v1 integration in CapyOS Etapa 16.
 
-CapyLang integration is gated by Etapa 15.
+CapyLang runtime integration opens in Etapa 16 (`capy-lang-host v1`).
 
-## Publishing as a Capy package (Etapa 15, when the stage opens)
+## Publishing as a Capy package (Etapa 16)
 
 When CapyLang is delivered as a remote module to the CapyOS
 `services/capypkg` adapter, the publisher must follow
